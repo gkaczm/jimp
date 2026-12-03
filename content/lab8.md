@@ -10,8 +10,6 @@ Celem laboratorium jest **refaktoryzacja**: poprawa wewnętrznej struktury progr
 
 [Pobierz komplet plików (ZIP)](downloads/lab8/lmp8_start.zip). Program wyjściowy: [`index.c`](downloads/lab8/index.c). Kolejne wersje do analizy: [`indx1.c`](downloads/lab8/indx1.c), [`indx2.c`](downloads/lab8/indx2.c), [`indx3.c`](downloads/lab8/indx3.c) oraz [wersja podzielona na moduły (v4)](downloads/lab8/v4.zip). Dodatkowy, krótki plik do testowania: [`przyklad.txt`](downloads/lab8/przyklad.txt).
 
-Wszystkie listingi opisane w oryginalnej instrukcji znajdują się również poniżej. Pliki w katalogu `v4` stanowią **odtworzenie przykładowego podziału na moduły na podstawie pokazanego kodu** — oryginalny PDF zawiera tylko listing końcowej funkcji `main()`, a pozostałe pliki wskazuje w zewnętrznym archiwum.
-
 Przykładowe przygotowanie katalogu:
 
 ```bash
@@ -24,7 +22,7 @@ unzip lmp8_start.zip
 
 Program otrzymuje nazwę pliku jako pierwszy argument, a następnie listę słów do wyszukania. Czyta plik linia po linii i dla każdego słowa wypisuje numery linii, w których znalazł dopasowanie.
 
-W przykładzie z oryginalnych materiałów użyto pliku z tekstem *Przesłania Pana Cogito*:
+Przykładowe wywołanie dla tekstu *Przesłania Pana Cogito*:
 
 ```text
 ./a.out ../../lmp6/gr1/dane.3 Cogito czuwaj cogito pocieszy szli Idź idź
@@ -428,7 +426,7 @@ Najważniejsze elementy nowej organizacji:
 - `dodaj_pozycje_skorowidza()` — rejestruje wystąpienie słowa w danej linii.
 - `wypisz_skorowidz()` — prezentuje zgromadzone wyniki.
 
-To przykład pokazujący zmianę sposobu organizacji danych, a nie gotowa uniwersalna biblioteka: oryginalny kod m.in. nie zawiera pełnej obsługi niepowodzeń `malloc()` ani zwalniania przydzielonej pamięci.
+Na tym etapie program nie obsługuje jeszcze wszystkich błędów `malloc()` ani nie zwalnia przydzielonej pamięci.
 
 ## 7. Czwarty krok — podział na moduły (`v4`)
 
@@ -442,7 +440,7 @@ Z poprzedniej wersji można wydzielić trzy części programu:
 
 Pliki nagłówkowe (`.h`) określają **interfejsy** dostępne dla innych modułów, a pliki `.c` przechowują implementację. Dzięki temu zmiany np. w sposobie przechowywania numerów linii nie muszą wymagać przepisywania funkcji `main()`.
 
-W oryginalnej instrukcji pokazano tylko końcowy plik `indx4.c`:
+Kod `indx4.c` po podziale na moduły:
 
 ```c
 #include <stdio.h> // wiadomo po co
@@ -499,7 +497,7 @@ gcc -Wall v4/indx4.c v4/skorowidz.c v4/list.c -o skorowidz
 
 ## 8. Zadanie na zaliczenie
 
-Zmodyfikuj program `index.c`, przygotowując własną refaktoryzację. Wymagania z oryginalnej instrukcji:
+Zmodyfikuj program `index.c`, przygotowując własną refaktoryzację. Wymagania:
 
 1. Zaprojektuj strukturę kodu i **interfejsy między modułami i funkcjami**.
 2. Podziel program na funkcje odpowiedzialne za **sterowanie** (`main()`), **wyszukiwanie słów w linii** oraz **wypisywanie skorowidza**.
@@ -510,5 +508,4 @@ Zmodyfikuj program `index.c`, przygotowując własną refaktoryzację. Wymagania
 
 Rozwiązanie powinno zachowywać co najmniej funkcjonalność programu wyjściowego. Podczas zajęć **przygotowujemy w parach plan** podziału na moduły, struktur danych i interfejsów funkcji. **Kod implementujemy w domu.**
 
-**Źródło materiałów:** archiwalne *LMP/7 — Funkcja jako podstawowy element programu* (WikiDyd PW). Zachowano wszystkie pięć pełnych listingów z instrukcji; pomocnicze pliki modułowe `v4` odtworzono na podstawie pokazanego `indx3.c` i `indx4.c`.
 
