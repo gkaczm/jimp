@@ -50,13 +50,52 @@ function addCodeSection(parent, label, code) {
   parent.append(section);
 }
 
+// NOWE: tylko dla opcjonalnego pola `items`. Backticki oznaczają kod w linii;
+// używamy textContent, nie innerHTML, więc źródło C nie jest interpretowane jako HTML.
+function appendInlineCode(parent, text) {
+  const chunks = String(text).split(/(`[^`\n]+`)/g);
+  for (const chunk of chunks) {
+    if (!chunk) continue;
+    if (chunk.startsWith('`') && chunk.endsWith('`')) {
+      parent.append(elem('code', chunk.slice(1, -1)));
+    } else {
+      parent.append(document.createTextNode(chunk));
+    }
+  }
+}
+
+function addQuestionItems(slide, items) {
+  if (!Array.isArray(items) || !items.length) return;
+  const list = elem('ol', '', 'question-items');
+  if (items.length === 5) list.classList.add('five-items');
+  for (const item of items) {
+    const li = elem('li', '', 'question-item');
+    const prompt = elem('div', '', 'question-prompt');
+    appendInlineCode(prompt, typeof item === 'string' ? item : item.prompt);
+    li.append(prompt);
+    if (item && typeof item === 'object' && typeof item.code === 'string' && item.code.trim()) {
+      const pre = elem('pre', '', 'question-snippet');
+      pre.append(elem('code', item.code));
+      li.append(pre);
+    }
+    list.append(li);
+  }
+  slide.append(list);
+}
+
 function render() {
   const slide = $('slide');
   slide.replaceChildren();
   if (!question) return;
 
+  const hasItems = Array.isArray(question.items) && question.items.length > 0;
+  slide.classList.toggle('has-structured-items', hasItems);
+
   slide.append(elem('h1', question.title));
   slide.append(elem('p', question.text, 'task-text'));
+
+  // NOWE: pytania rozdzielone od kodu. Stare quizy bez `items` pozostają bez zmian.
+  if (hasItems) addQuestionItems(slide, question.items);
 
   const layout = elem('div', '', 'question-layout');
   const hasCode = (typeof question.code === 'string' && question.code.trim()) ||

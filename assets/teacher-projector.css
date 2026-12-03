@@ -22,8 +22,7 @@
 }
 .teacher-body .question-sheet .task-text {
   margin: 0;
-  line-height: 1.5;
-  white-space: pre-line; /* zachowaj Entery z question.text */
+  line-height: 1.4;
 }
 .teacher-body .question-layout {
   display: grid;
@@ -125,7 +124,80 @@
   .teacher-body .teacher-shell { width: min(100% - 28px, 1560px); }
 }
 
-/* Puste wymagania (requirements: []) nie powinny zajmowac miejsca. */
-.teacher-body .requirements-panel:has(ul:empty) {
-  display: none;
+/* Nowy, opcjonalny format `question.items` — nie dotyka starych pytań. */
+.teacher-body .question-sheet.has-structured-items {
+  gap: clamp(8px, .8vw, 13px);
+}
+.teacher-body .question-sheet .task-text {
+  white-space: pre-line; /* zachowaj Entery w tekstach starszych wejściówek */
+}
+.teacher-body .question-items {
+  list-style: none;
+  counter-reset: quiz-question;
+  display: grid;
+  gap: clamp(8px, .75vw, 13px);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.teacher-body .question-item {
+  counter-increment: quiz-question;
+  position: relative;
+  min-width: 0;
+  padding-left: 1.45em;
+}
+.teacher-body .question-item::before {
+  content: counter(quiz-question) ".";
+  font-weight: 650;
+  position: absolute;
+  left: 0;
+}
+.teacher-body .question-prompt {
+  line-height: 1.42;
+  overflow-wrap: break-word;
+}
+.teacher-body .question-prompt code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: .91em;
+  padding: .07em .2em;
+  border-radius: 4px;
+  background: #eaf0f6;
+  color: #233447;
+  overflow-wrap: anywhere;
+}
+.teacher-body .question-snippet {
+  margin: .35em 0 0;
+  padding: .55em .75em;
+  background: #171d28;
+  color: #ecf1f9;
+  border-radius: 8px;
+  font-size: clamp(.85rem, 1.08vw, 1.18rem);
+  line-height: 1.38;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4;
+}
+.teacher-body .question-snippet code {
+  font-family: inherit;
+  font-size: inherit;
+}
+@media (min-width: 1100px) {
+  .teacher-body .question-items.five-items {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr);
+    column-gap: clamp(16px, 2.2vw, 38px);
+    align-items: start;
+  }
+  .teacher-body .question-items.five-items > .question-item:nth-child(-n + 4) {
+    grid-column: 1;
+  }
+  .teacher-body .question-items.five-items > .question-item:nth-child(5) {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+@media print {
+  .teacher-body .question-items.five-items { grid-template-columns: 1fr; }
+  .teacher-body .question-items.five-items > .question-item:nth-child(5) { grid-column: auto; grid-row: auto; }
+  .teacher-body .question-snippet { background: #f0f3f6; color: #141a24; white-space: pre-wrap; }
 }
