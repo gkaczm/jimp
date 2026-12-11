@@ -1,0 +1,3 @@
+## Projekt koncowy
+
+To jest opis projektu koncowego...
