@@ -1,10 +1,9 @@
 # WordLab — czy model językowy znajdzie najlepszy ruch?
 
-**Języki i metodyka programowania • projekt końcowy w C • 3 tygodnie • zespoły dwuosobowe • 40 pkt**
 
 Na planszy leżą już słowa KOT i TOM. Macie litery D, A i M. Ile punktów zdobędziecie, układając DOM? Łatwo przeoczyć, że w poprzek powstaje jeszcze jedno słowo. Napiszecie program, który sprawdzi ruch, znajdzie najlepsze rozwiązanie i oceni odpowiedzi modelu językowego.
 
-[Pobierzcie pliki wejściowe, punktację liter, generator poleceń i tester (ZIP)](WordLab-JIMP-student.zip)
+[Pobierzcie pliki wejściowe, punktację liter, generator poleceń i tester (ZIP)](downloads/WordLab-JIMP-student.zip)
 
 ## 1. Co trzeba zrobić?
 
@@ -263,10 +262,3 @@ Przykładowo ranking i optymalizacja pozwalają zdobyć komplet punktów za rozs
 
 Do pomiarów wykorzystajcie planszę `wydajnosc/bench.txt` oraz słowniki `dict_1000.txt`, `dict_10000.txt` i `dict_100000.txt` z tego samego katalogu. Zawierają głównie sztuczne ciągi znaków. Nie są wymagane w podstawowej części projektu.
 
-## 9. Jak rozłożyć pracę na trzy tygodnie?
-
-| Tydzień | Cel na laboratorium (90 minut) | Co dokończyć w parze |
-| --- | --- | --- |
-| 1 | Przeliczcie przykład A. Uzgodnijcie struktury, interfejsy, własność pamięci i podział pracy. | Odczyt danych, Makefile i pierwsze testy `check`. |
-| 2 | Połączcie moduły. Sprawdźcie słowa poprzeczne i przypadki brzegowe. | Uruchomcie `solve` i `evaluate`. Wybierzcie rozszerzenia. |
-| 3 | Sprawdźcie wyniki i pamięć. Omówcie najtrudniejszy przypadek z prowadzącymi. | Zakończcie eksperyment, rozszerzenia i sprawozdanie. Każda osoba przygotowuje się do samodzielnej obrony. |
